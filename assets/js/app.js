@@ -131,6 +131,12 @@ function renderExperiments() {
         openLink.href = experiment.demo;
         openLink.rel = "noopener";
         downloadLink.href = experiment.download;
+        downloadLink.onclick = (event) => {
+            event.preventDefault();
+            downloadExperimentArchive(experiment).catch((downloadError) => {
+                console.error("ZIP download failed:", downloadError);
+            });
+        };
         downloadLink.setAttribute("download", experiment.downloadName || getFileName(experiment.download));
 
         experiment.tags.forEach((tag) => {
@@ -153,6 +159,134 @@ function formatTagLabel(tag) {
 
 function getFileName(path) {
     return path.split("/").pop() || "download.zip";
+}
+
+async function downloadExperimentArchive(experiment) {
+    const htmlResponse = await getCachedOrNetworkResponse(experiment.demo);
+
+    if (!htmlResponse || !htmlResponse.ok) {
+        throw new Error(`Unable to load ${experiment.demo}`);
+    }
+
+    const htmlContent = await htmlResponse.text();
+    const zipFileName = experiment.downloadName || getFileName(experiment.download).replace(/\.zip$/i, ".zip");
+    const htmlFileName = getFileName(experiment.demo);
+    const zipBlob = createSingleFileZip(htmlFileName, htmlContent);
+    const objectUrl = URL.createObjectURL(zipBlob);
+    const temporaryLink = document.createElement("a");
+
+    temporaryLink.href = objectUrl;
+    temporaryLink.download = zipFileName;
+    temporaryLink.rel = "noopener";
+    document.body.appendChild(temporaryLink);
+    temporaryLink.click();
+    temporaryLink.remove();
+    URL.revokeObjectURL(objectUrl);
+}
+
+async function getCachedOrNetworkResponse(path) {
+    const cachedResponse = await caches.match(path);
+
+    if (cachedResponse) {
+        return cachedResponse;
+    }
+
+    return fetch(path);
+}
+
+function createSingleFileZip(fileName, content) {
+    const textEncoder = new TextEncoder();
+    const fileNameBytes = textEncoder.encode(fileName);
+    const fileContentBytes = textEncoder.encode(content);
+    const crc = crc32(fileContentBytes);
+    const [dosTime, dosDate] = getDosDateTime(new Date());
+    const localHeader = new ArrayBuffer(30 + fileNameBytes.length);
+    const localView = new DataView(localHeader);
+
+    writeUint32(localView, 0, 0x04034b50);
+    writeUint16(localView, 4, 20);
+    writeUint16(localView, 6, 0);
+    writeUint16(localView, 8, 0);
+    writeUint16(localView, 10, dosTime);
+    writeUint16(localView, 12, dosDate);
+    writeUint32(localView, 14, crc);
+    writeUint32(localView, 18, fileContentBytes.length);
+    writeUint32(localView, 22, fileContentBytes.length);
+    writeUint16(localView, 26, fileNameBytes.length);
+    writeUint16(localView, 28, 0);
+    new Uint8Array(localHeader, 30).set(fileNameBytes);
+
+    const centralHeader = new ArrayBuffer(46 + fileNameBytes.length);
+    const centralView = new DataView(centralHeader);
+
+    writeUint32(centralView, 0, 0x02014b50);
+    writeUint16(centralView, 4, 20);
+    writeUint16(centralView, 6, 20);
+    writeUint16(centralView, 8, 0);
+    writeUint16(centralView, 10, 0);
+    writeUint16(centralView, 12, dosTime);
+    writeUint16(centralView, 14, dosDate);
+    writeUint32(centralView, 16, crc);
+    writeUint32(centralView, 20, fileContentBytes.length);
+    writeUint32(centralView, 24, fileContentBytes.length);
+    writeUint16(centralView, 28, fileNameBytes.length);
+    writeUint16(centralView, 30, 0);
+    writeUint16(centralView, 32, 0);
+    writeUint16(centralView, 34, 0);
+    writeUint16(centralView, 36, 0);
+    writeUint32(centralView, 38, 0);
+    writeUint32(centralView, 42, 0);
+    new Uint8Array(centralHeader, 46).set(fileNameBytes);
+
+    const localBytes = new Uint8Array(localHeader);
+    const centralBytes = new Uint8Array(centralHeader);
+    const endRecord = new ArrayBuffer(22);
+    const endView = new DataView(endRecord);
+    const centralOffset = localBytes.length + fileContentBytes.length;
+
+    writeUint32(endView, 0, 0x06054b50);
+    writeUint16(endView, 4, 0);
+    writeUint16(endView, 6, 0);
+    writeUint16(endView, 8, 1);
+    writeUint16(endView, 10, 1);
+    writeUint32(endView, 12, centralBytes.length);
+    writeUint32(endView, 16, centralOffset);
+    writeUint16(endView, 20, 0);
+
+    return new Blob([localBytes, fileContentBytes, centralBytes, new Uint8Array(endRecord)], {
+        type: "application/zip"
+    });
+}
+
+function getDosDateTime(date) {
+    const year = Math.max(1980, date.getFullYear());
+    const dosTime = (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2);
+    const dosDate = ((year - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate();
+
+    return [dosTime, dosDate];
+}
+
+function crc32(bytes) {
+    let crc = 0xffffffff;
+
+    for (const byte of bytes) {
+        crc ^= byte;
+
+        for (let bitIndex = 0; bitIndex < 8; bitIndex += 1) {
+            const bitMask = -(crc & 1);
+            crc = (crc >>> 1) ^ (0xedb88320 & bitMask);
+        }
+    }
+
+    return (crc ^ 0xffffffff) >>> 0;
+}
+
+function writeUint16(view, offset, value) {
+    view.setUint16(offset, value, true);
+}
+
+function writeUint32(view, offset, value) {
+    view.setUint32(offset, value, true);
 }
 
 function registerServiceWorker() {
