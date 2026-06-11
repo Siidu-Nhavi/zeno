@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Student Management</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<button onclick="addStudent()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+function addStudent() {
+    let name = document.getElementById("name").value;
+
+    document.getElementById("list").innerHTML +=
+        `<li>${name} <button onclick="this.parentElement.remove()">Delete</button></li>`;
+
+    document.getElementById("name").value = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<html>
+
+<body>
+
+    <head>
+        <title>Matrix Addition using the javascript</title>
+    </head>
+</body>
+<h2>Matrix Addition</h2>
+
+<script>
+    let row = parseInt(prompt('enter no of rows:'));
+    let col = parseInt(prompt('enter no of cols:'));
+
+    let A = [];
+    let B = [];
+    let C = [];
+
+    for(let i=0;i<row;i++){
+        A[i] = [];
+        for(let j=0;j<col;j++){
+           A[i][j] = parseInt(prompt(A[i][j]=""));
+        }
+    }
+
+    document.write("<h3>Matrix A:</h3>")
+    for(let i=0;i<row;i++){
+        for(let j=0;j<col;j++){
+            document.write(A[i][j] + " ");
+        }
+        document.write("<br>");
+    }
+
+    for(let i=0;i<row;i++){
+        B[i] = [];
+        for(let j=0;j<col;j++){
+            B[i][j] = parseInt(prompt(B[i][j]=""));
+        }
+    }
+
+    document.write("<h3>Matrix B:</h3>")
+    for(let i=0;i<row;i++){
+        for(let j=0;j<col;j++){
+            document.write(B[i][j]+" ");
+        }
+        document.write("<br>");
+    }
+
+    for(let i=0;i<row;i++){
+        C[i] = C[i] ||[];
+        for(let j=0;j<col;j++){
+            C[i][j] = A[i][j] + B[i][j];
+        }
+    }
+
+    document.write("<h2>Result Matrix:</h2>");
+    for(let i=0;i<row;i++){
+        for(let j=0;j<col;j++){
+            document.write(C[i][j]+" ");
+        }
+        document.write("<br>");
+    }
+
+
+
+</script>
+</body>
+
+</html>

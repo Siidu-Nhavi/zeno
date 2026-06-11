@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background: #333;
+            color: white;
+            padding: 15px;
+            display: flex;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+
+        }
+
+        nav ul li {
+            margin-left: 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Sections */
+        div {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        #home {
+            background: #f4f4f4;
+            padding: 80px 20px;
+        }
+
+        #skills ul {
+            list-style: none;
+        }
+
+        #skills li {
+            padding: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            nav ul li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h2>My Portfolio</h2>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home div -->
+    <div id="home">
+        <h1>Hello, I'm Siddhu</h1>
+        <p>Engineering Student & Web Development Learner</p>
+    </div>
+
+    <div>
+        <img src="profile.jpg" alt="Profile Picture" class="image">
+    </div>
+
+    <!-- About div -->
+    <div id="about">
+        <h2>About Me</h2>
+        <p>
+            I am an Engineering student interested in web development.
+            I enjoy learning new technologies and building simple websites.
+        </p>
+    </div>
+
+    <!-- Skills div -->
+    <div id="skills">
+        <h2>Skills</h2>
+        <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript Basics</li>
+            <li>C Programming</li>
+        </ul>
+    </div>
+
+    <!-- Education div -->
+
+    <div id="education">
+        <h2>Education</h2>
+        <table>
+            <tr>
+
+                <th>
+                <th>Degree</th>
+                <th>School Name</th>
+                <th>Marks</th>
+                </th>
+
+            </tr>
+            <tr>
+                <td>
+                <td>Btech</td>
+                <td> xyz</td>
+                <td>90%</td>
+                </td>
+            </tr>
+
+        </table>
+    </div>
+
+
+    <!-- Contact div -->
+    <div id="contact">
+        <h2>Contact Me</h2>
+        <p>Email: siddhu@example.com</p>
+        <p>Phone: 9876543210</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 My Portfolio</p>
+    </footer>
+
+</body>
+
+</html>

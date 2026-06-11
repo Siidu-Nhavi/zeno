@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ddd6fe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="36" fill="url(#bg)"/>
+  <rect x="84" y="62" width="632" height="376" rx="24" fill="#ffffff" opacity="0.95"/>
+  <text x="118" y="160" fill="#0f172a" font-family="Arial, sans-serif" font-size="44" font-weight="700">Experiment 3</text>
+  <text x="118" y="225" fill="#4338ca" font-family="Arial, sans-serif" font-size="30">Result Processing</text>
+  <text x="118" y="305" fill="#475569" font-family="Arial, sans-serif" font-size="24">Simple marks and logic workflow</text>
+</svg>

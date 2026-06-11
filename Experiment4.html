@@ -1,0 +1,93 @@
+<html>
+
+<head>
+    <title>Weather app</title>
+    <style>
+        body {
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            border: 2px solid black;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 350px;
+        }
+
+        input {
+            padding: 10px;
+            margin-left: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #weatherinfo {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Weather app</h1>
+
+        Enter City:<input type="text" id="city" placeholder="enter city" /><br><br>
+
+        <button onclick="getWeather()">Get Weather</button>
+
+        <!-- <div id="weatherinfo"></div> -->
+
+    </div>
+    <script>
+        function getWeather() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(weather);
+            } else {
+                alert("Geolocation not found");
+            }
+        }
+
+        async function weather(position) {
+
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m`;
+
+            try {
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                document.write("<h2>Current Weather</h2>");
+                document.write(`Temperature: ${data.current.temperature_2m}°C<br>`);
+                document.write(`Humidity: ${data.current.relative_humidity_2m}%<br>`);
+                document.write(`Wind Speed: ${data.current.wind_speed_10m} km/h<br>`);
+
+                // Alternatively, you can display the weather information in a div instead of using document.write
+             /*   <!-- document.getElementById('weatherinfo').innerHTML = `
+                    <h2>Current Weather</h2>
+                    <p>Temperature: ${data.current.temperature_2m} °C</p>
+                    <p>Humidity: ${data.current.relative_humidity_2m}%</p>
+                    <p>Wind Speed: ${data.current.wind_speed_10m} Km/h</p>
+                `; -->
+                       
+
+            } catch (err) {
+                console.log(err);
+               // <!-- alert("Error fetching weather data"); -->
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+[
+    {
+        "id": "experiment-1",
+        "title": "Experiment 1 - Portfolio",
+        "description": "A simple personal portfolio page with sections for home, about, skills, education, and contact.",
+        "tags": ["html", "css", "portfolio"],
+        "thumbnail": "assets/images/experiment1.svg",
+        "demo": "Experiment1.html",
+        "download": "downloads/Experiment1.zip",
+        "downloadName": "Experiment1.zip"
+    },
+    {
+        "id": "experiment-2",
+        "title": "Experiment 2 - Registration Form",
+        "description": "A student registration form with client-side validation using JavaScript.",
+        "tags": ["html", "css", "javascript", "form"],
+        "thumbnail": "assets/images/experiment2.svg",
+        "demo": "Experiment2.html",
+        "download": "downloads/Experiment2.zip",
+        "downloadName": "Experiment2.zip"
+    },
+    {
+        "id": "experiment-3",
+        "title": "Experiment 3 - Result Processing",
+        "description": "A student result processing page that calculates and displays the result using JavaScript.",
+        "tags": ["html", "css", "javascript", "logic"],
+        "thumbnail": "assets/images/experiment3.svg",
+        "demo": "Experiment3.html",
+        "download": "downloads/Experiment3.zip",
+        "downloadName": "Experiment3.zip"
+    },
+    {
+        "id": "experiment-4",
+        "title": "Experiment 4 - Weather App",
+        "description": "A weather-focused page that displays current weather information in a simple interface.",
+        "tags": ["html", "css", "javascript", "weather"],
+        "thumbnail": "assets/images/experiment4.svg",
+        "demo": "Experiment4.html",
+        "download": "downloads/Experiment4.zip",
+        "downloadName": "Experiment4.zip"
+    },
+    {
+        "id": "experiment-5",
+        "title": "Experiment 5 - Student Management",
+        "description": "A student management interface built as a single-page experiment.",
+        "tags": ["html", "css", "javascript", "management"],
+        "thumbnail": "assets/images/experiment5.svg",
+        "demo": "Experiment5.html",
+        "download": "downloads/Experiment5.zip",
+        "downloadName": "Experiment5.zip"
+    },
+    {
+        "id": "matrix-addition",
+        "title": "Matrix Addition",
+        "description": "A JavaScript experiment that performs matrix addition and displays the result in the browser.",
+        "tags": ["html", "javascript", "math"],
+        "thumbnail": "assets/images/matrix.svg",
+        "demo": "Matrix.html",
+        "download": "downloads/Matrix.zip",
+        "downloadName": "Matrix.zip"
+    }
+]

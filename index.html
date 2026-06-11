@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment Hub</title>
+    <meta name="description" content="Browse, open, and download your HTML, CSS, and JavaScript experiments in one place.">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/icon-192.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/icon-192.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__content">
+            <p class="eyebrow">Static PWA Showcase</p>
+            <h1>Experiment Hub</h1>
+            <p class="hero__text">
+                Open and download the experiments you already built with HTML, CSS, and JavaScript.
+                Everything loads from a simple JSON file and works offline after the first visit.
+            </p>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="controls" aria-label="Search and filters">
+            <label class="search" for="searchInput">
+                <span class="search__label">Search experiments</span>
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search by title, description, or tag"
+                    autocomplete="off"
+                >
+            </label>
+
+            <div class="filters">
+                <p class="filters__title">Filter by tag</p>
+                <div id="tagFilters" class="filters__list"></div>
+            </div>
+        </section>
+
+        <section class="results-bar" aria-live="polite">
+            <p id="resultsCount">Loading experiments...</p>
+        </section>
+
+        <section>
+            <div id="experimentsGrid" class="grid"></div>
+            <p id="emptyState" class="empty-state" hidden>No experiments matched your search.</p>
+        </section>
+    </main>
+
+    <template id="experimentCardTemplate">
+        <article class="card">
+            <img class="card__image" src="" alt="">
+            <div class="card__body">
+                <div class="card__meta">
+                    <h2 class="card__title"></h2>
+                    <p class="card__description"></p>
+                </div>
+                <div class="card__tags"></div>
+                <div class="card__actions">
+                    <a class="button button--primary card__open" href="">Open</a>
+                    <a class="button button--secondary card__download" href="" download>Download</a>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

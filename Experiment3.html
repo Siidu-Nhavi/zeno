@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Result Processing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid black;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Result Processing</h2>
+
+        <input type="text" id="name" placeholder="Enter Student Name"><br>
+
+        <input type="number" id="m1" placeholder="Subject 1 Marks"><br>
+
+        <input type="number" id="m2" placeholder="Subject 2 Marks"><br>
+
+        <input type="number" id="m3" placeholder="Subject 3 Marks"><br>
+
+        <button onclick="calculateResult()">Calculate Result</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateResult() {
+
+            let name =document.getElementById("name").value;
+            let m1 = document.getElementById("m1").value;  //Number(document.getElementById("m1").value);
+            let m2 = document.getElementById("m2").value;
+            let m3 = document.getElementById("m3").value;
+
+            let total = Number(m1) + Number(m2) + Number(m3);
+            let percentage = total / 3;
+
+            let grade;
+
+            if (percentage >= 80) {
+                grade = "A";
+            }
+            else if (percentage >= 60) {
+                grade = "B";
+            }
+            else if (percentage >= 40) {
+                grade = "C";
+            }
+            else {
+                grade = "Fail";
+            }
+
+            document.write(
+                "<h2>Result for " + name + "</h2>" +
+                "<p>Total Marks: " + total + "</p>" +
+                "<p>Percentage: " + percentage + "%</p>" +
+                "<p>Grade: " + grade + "</p>"
+            )
+        }
+    </script>
+
+</body>
+
+</html>

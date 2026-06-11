@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#99f6e4"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" rx="36" fill="url(#bg)"/>
+  <rect x="70" y="70" width="660" height="360" rx="24" fill="#ffffff" opacity="0.94"/>
+  <text x="100" y="165" fill="#0f172a" font-family="Arial, sans-serif" font-size="46" font-weight="700">Experiment 1</text>
+  <text x="100" y="230" fill="#0f766e" font-family="Arial, sans-serif" font-size="30">Portfolio Page</text>
+  <text x="100" y="308" fill="#475569" font-family="Arial, sans-serif" font-size="24">HTML + CSS single-page layout</text>
+</svg>
